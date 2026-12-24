@@ -1,0 +1,15 @@
+[Unit]
+Description=Prepare source network for PoC
+Wants=network-online.target
+After=network-online.target
+Before=serial-getty@ttyS0.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/poc-source-setup
+RemainAfterExit=yes
+StandardOutput=journal+console
+StandardError=journal+console
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+[Match]
+Driver=virtio_net
+
+[Network]
+Address=198.19.0.1/24
+Gateway=198.19.0.254
